@@ -1,0 +1,14 @@
+name: madeira-vr
+on: [workflow_dispatch]
+jobs:
+  ipa:
+    runs-on: xcode-27
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 vr/patch.py
+      - run: ./tools/build-ipa.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Madeira-VR
+          path: dist/Madeira.ipa
